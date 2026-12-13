@@ -1,0 +1,22 @@
+# Secretos y credenciales (NUNCA subir)
+*.pem
+*.key
+*.pfx
+*.env
+.env*
+secrets/
+*.local.json
+main.parameters.local.json
+
+# Salidas locales
+*.log
+*.sarif
+.vscode/
+.DS_Store
+
+# Compilados de Bicep (se generan en CI)
+infra/*.json
+!infra/main.parameters.json
+
+# Archivos de extensiones de VS Code
+.github/modernize/

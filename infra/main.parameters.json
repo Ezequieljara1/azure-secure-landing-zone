@@ -1,0 +1,10 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "prefix": { "value": "lz" },
+    "nameSeed": { "value": "v1" },
+    "adminObjectId": { "value": "00000000-0000-0000-0000-000000000000" },
+    "adminSourcePrefix": { "value": "203.0.113.10/32" }
+  }
+}

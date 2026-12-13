@@ -1,0 +1,52 @@
+name: IaC validation & security scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  bicep-build:
+    name: Bicep build (lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar y validar Bicep
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  checkov:
+    name: Checkov (IaC security scan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar Bicep a ARM para el escaneo
+        run: az bicep build --file infra/main.bicep --outfile infra/main.json
+      - name: Ejecutar Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra
+          framework: arm
+          output_format: cli,sarif
+          output_file_path: console,results.sarif
+          soft_fail: true   # Pasa a false cuando resuelvas o justifiques cada hallazgo
+      - name: Subir resultados a GitHub Security
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif
+
+  secrets-scan:
+    name: Gitleaks (detección de secretos)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
