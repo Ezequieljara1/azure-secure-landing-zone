@@ -73,3 +73,10 @@ _(Completa al terminar: qué falló, qué hallazgos reportó Checkov y cómo los
 
 ## Autor
 **Exequiel Neptali Quispe Jara** · Cloud Security | Ingeniería de Sistemas e Informática, Arequipa, Perú
+
+## Lecciones aprendidas
+- **Checkov (ARM, 36 checks):** 32 pasaron y 4 fallaron en el primer escaneo. Documenté cada excepción en [`docs/checkov-exceptions.md`](docs/checkov-exceptions.md) y el pipeline ahora falla ante hallazgos nuevos (`soft_fail: false`).
+- **Firewall en `Deny` no equivale a deshabilitar el acceso público:** Checkov exige lo segundo, que requiere Private Endpoint (fuera del alcance de v1 por costo).
+- **Falsos positivos:** los nombres basados en parámetros no son evaluables por el escáner; hay que revisarlos a mano.
+- **Costo vs resiliencia:** LRS en laboratorio; ZRS/GRS en producción.
+- **Flujo de trabajo:** un pipeline que bloquea regresiones es más útil que un escaneo que solo informa.
