@@ -43,6 +43,8 @@ az login
 El script muestra un *what-if* antes de aplicar. Para eliminar todo:
 ```bash
 ./scripts/destroy.sh rg-landingzone-lab
+
+./Estado: plantilla validada con Bicep y Checkov; despliegue pendiente.
 ```
 
 ## Seguridad del propio repositorio
